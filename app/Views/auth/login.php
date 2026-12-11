@@ -9,7 +9,7 @@
                     <div class="col-md-5 pw-auth-aside p-4 p-md-5 d-flex flex-column justify-content-between">
                         <div>
                             <span class="badge bg-warning text-dark fw-bold mb-3">NEWSROOM ACCESS</span>
-                            <h2 class="pw-serif h3 fw-bold text-white mb-3">Welcome back to PulseWire</h2>
+                            <h2 class="pw-serif h3 fw-bold text-white mb-3">Welcome back to TechSphere</h2>
                             <p class="small text-light opacity-75 mb-0">
                                 Sign in to follow breaking tech &amp; world dispatches, or access your reporter publishing desk.
                             </p>
@@ -53,13 +53,13 @@
                                 <label class="form-check-label small" for="remember">Keep me signed in</label>
                             </div>
 
-                            <button type="submit" class="btn pw-btn-accent w-100 py-2">Sign In to PulseWire</button>
+                            <button type="submit" class="btn pw-btn-accent w-100 py-2">Sign In to TechSphere</button>
                         </form>
 
                         <hr class="my-4">
 
                         <p class="text-center small text-secondary mb-0">
-                            New to PulseWire? <a href="<?= site_url('register') ?>" class="fw-semibold text-decoration-none" style="color: var(--pw-accent-dark);">Create an account</a>
+                            New to TechSphere? <a href="<?= site_url('register') ?>" class="fw-semibold text-decoration-none" style="color: var(--pw-accent-dark);">Create an account</a>
                         </p>
                     </div>
                 </div>

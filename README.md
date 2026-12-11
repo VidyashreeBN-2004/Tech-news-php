@@ -1,4 +1,4 @@
-# PULSEWIRE — CodeIgniter 4 Digital Newsroom (Final Project)
+# TECHSPHERE — CodeIgniter 4 Digital Newsroom (Final Project)
 
 ## Student Details
 - **Name:** Vidyashree B N
@@ -7,7 +7,7 @@
 ---
 
 ## Project Overview
-**PULSEWIRE** is an MVC-based editorial news portal built with **CodeIgniter 4**, **MySQL (`news_app`)**, and **Bootstrap 5**. It uses the shared `news_app` MySQL database while delivering a distinct magazine-style editorial UI (masthead, live wire ticker, split cover story, longform reading view with reading time, horizontal archive search, split auth screens, and a two-column newsroom composer) powered by CodeIgniter 4's routing, route filters, validation, and global CSRF protection.
+**TECHSPHERE** is an MVC-based editorial news portal built with **CodeIgniter 4**, **MySQL (`news_app`)**, and **Bootstrap 5**. It uses the shared `news_app` MySQL database while delivering a distinct magazine-style editorial UI (masthead, live wire ticker, split cover story, longform reading view with reading time, horizontal archive search, split auth screens, and a two-column newsroom composer) powered by CodeIgniter 4's routing, route filters, validation, and global CSRF protection.
 
 ---
 

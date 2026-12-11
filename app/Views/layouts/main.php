@@ -1,6 +1,6 @@
 <?php
 $session     = session();
-$pageTitle   = $pageTitle ?? 'PULSEWIRE';
+$pageTitle   = $pageTitle ?? 'TECHSPHERE';
 $activePage  = $activePage ?? '';
 $searchQuery = $searchQuery ?? (service('request')->getGet('q') ?? '');
 $isLoggedIn  = (bool) $session->get('logged_in');
@@ -37,7 +37,7 @@ $isReporter  = $isLoggedIn && ($session->get('role') === 'reporter');
                     <a href="<?= site_url('logout') ?>">Sign Out</a>
                 <?php else: ?>
                     <a href="<?= site_url('login') ?>"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
-                    <a href="<?= site_url('register') ?>" class="text-warning fw-semibold">Join PulseWire</a>
+                    <a href="<?= site_url('register') ?>" class="text-warning fw-semibold">Join TechSphere</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -47,7 +47,7 @@ $isReporter  = $isLoggedIn && ($session->get('role') === 'reporter');
     <header class="pw-masthead py-3">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
             <a class="pw-brand" href="<?= site_url('/') ?>">
-                PULSE<span class="pw-brand-dot">WIRE</span>
+                TECH<span class="pw-brand-dot">SPHERE</span>
                 <span class="pw-brand-sub">Digital Newsroom &amp; Tech Chronicle</span>
             </a>
 
@@ -114,7 +114,7 @@ $isReporter  = $isLoggedIn && ($session->get('role') === 'reporter');
             <div class="row align-items-center gy-3">
                 <div class="col-md-6">
                     <div class="pw-serif fs-5 fw-bold text-white">
-                        PULSE<span style="color:#f97316;">WIRE</span>
+                        TECH<span style="color:#f97316;">SPHERE</span>
                     </div>
                     <div class="small">Independent Tech, World, Sports &amp; Environment Journalism.</div>
                 </div>

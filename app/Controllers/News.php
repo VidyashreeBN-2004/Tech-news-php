@@ -13,7 +13,7 @@ class News extends BaseController
         $articles = $model->getPublished();
 
         return view('news/home', [
-            'pageTitle'  => 'PULSEWIRE - Digital Newsroom & Tech Chronicle',
+            'pageTitle'  => 'TECHSPHERE - Digital Newsroom & Tech Chronicle',
             'activePage' => 'home',
             'featured'   => $articles[0] ?? null,
             'latest'     => array_slice($articles, 1),
@@ -34,7 +34,7 @@ class News extends BaseController
         }
 
         return view('news/article', [
-            'pageTitle'  => $article['title'] . ' - PULSEWIRE',
+            'pageTitle'  => $article['title'] . ' - TECHSPHERE',
             'activePage' => strtolower($article['category']),
             'article'    => $article,
         ]);
@@ -48,7 +48,7 @@ class News extends BaseController
         $heading  = $selected !== '' ? ucfirst($selected) . ' News' : 'All Categories';
 
         return view('news/category', [
-            'pageTitle'  => $heading . ' - PULSEWIRE',
+            'pageTitle'  => $heading . ' - TECHSPHERE',
             'activePage' => $selected,
             'category'   => $selected,
             'heading'    => $heading,
@@ -71,7 +71,7 @@ class News extends BaseController
         $articles = $model->searchPublished($q, $selectedCategories, $sort);
 
         return view('news/search', [
-            'pageTitle'          => 'Archive & Search - PULSEWIRE',
+            'pageTitle'          => 'Archive & Search - TECHSPHERE',
             'activePage'         => 'search',
             'searchQuery'        => $q,
             'q'                  => $q,

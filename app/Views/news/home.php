@@ -72,7 +72,7 @@ if (!empty($featured)) {
     <?php else: ?>
         <div class="pw-article-shell text-center p-5 mb-4">
             <h2 class="pw-serif h4">No published dispatches yet</h2>
-            <p class="text-secondary mb-0">Sign in as a reporter to publish the first story on PulseWire.</p>
+            <p class="text-secondary mb-0">Sign in as a reporter to publish the first story on TechSphere.</p>
         </div>
     <?php endif; ?>
 

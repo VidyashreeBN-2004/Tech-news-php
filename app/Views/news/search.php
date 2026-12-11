@@ -51,7 +51,7 @@
         <div class="col-lg-9">
             <div class="pw-section-head d-flex flex-wrap justify-content-between align-items-end gap-2">
                 <div>
-                    <span class="pw-mono text-uppercase" style="color: var(--pw-accent-dark);">PulseWire Archive</span>
+                    <span class="pw-mono text-uppercase" style="color: var(--pw-accent-dark);">TechSphere Archive</span>
                     <h1 class="pw-serif h3 fw-bold mb-0">
                         <?= $q !== '' ? 'Search Results for "' . esc($q) . '"' : 'All Published Dispatches' ?>
                     </h1>

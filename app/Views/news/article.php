@@ -7,7 +7,7 @@ $catSlug  = strtolower(trim((string) $article['category']));
 $catClass = 'cat-' . preg_replace('/[^a-z]/', '', $catSlug);
 $words    = str_word_count(strip_tags((string) ($article['content'] ?? '')));
 $readMins = max(1, (int) ceil($words / 180));
-$author   = $article['author_name'] ?? 'PulseWire Staff';
+$author   = $article['author_name'] ?? 'TechSphere Staff';
 $initial  = strtoupper(substr($author, 0, 1));
 ?>
 <div class="container py-4 py-md-5">

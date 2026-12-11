@@ -9,7 +9,7 @@
                     <div class="col-md-4 pw-auth-aside p-4 p-md-5 d-flex flex-column justify-content-between">
                         <div>
                             <span class="badge bg-warning text-dark fw-bold mb-3">MEMBERSHIP</span>
-                            <h2 class="pw-serif h3 fw-bold text-white mb-3">Join PulseWire</h2>
+                            <h2 class="pw-serif h3 fw-bold text-white mb-3">Join TechSphere</h2>
                             <p class="small text-light opacity-75">
                                 Register as a <strong>Visitor</strong> for immediate access, or apply as a <strong>Media Reporter</strong> to publish stories once approved.
                             </p>
