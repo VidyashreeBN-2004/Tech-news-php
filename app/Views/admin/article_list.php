@@ -1,15 +1,43 @@
 <?= $this->extend('layouts/main') ?>
 
 <?= $this->section('content') ?>
+<?php
+$totalCount     = count($articles);
+$publishedCount = count(array_filter($articles, static fn ($a) => ($a['status'] ?? '') === 'published'));
+$draftCount     = $totalCount - $publishedCount;
+?>
 <div class="container py-4 py-md-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
-            <h1 class="news-heading h2 mb-1">Manage Articles</h1>
-            <p class="text-secondary small mb-0">Logged in as <?= esc(session()->get('username')) ?></p>
+            <span class="pw-mono text-uppercase" style="color: var(--pw-accent-dark);">Newsroom Desk</span>
+            <h1 class="pw-serif h2 fw-bold mb-1">Manage Dispatches</h1>
+            <p class="text-secondary small mb-0">Reporter: <strong><?= esc(session()->get('username')) ?></strong></p>
         </div>
-        <a href="<?= site_url('admin/articles/new') ?>" class="btn btn-dark">
-            <i class="bi bi-plus-lg me-1"></i>Add New Article
+        <a href="<?= site_url('admin/articles/new') ?>" class="btn pw-btn-accent px-3">
+            <i class="bi bi-plus-lg me-1"></i>New Dispatch
         </a>
+    </div>
+
+    <!-- Summary Stats Strip -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4">
+            <div class="pw-stat-box">
+                <div class="pw-mono text-muted">TOTAL STORIES</div>
+                <div class="pw-serif h3 fw-bold mb-0"><?= $totalCount ?></div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="pw-stat-box">
+                <div class="pw-mono text-success">PUBLISHED</div>
+                <div class="pw-serif h3 fw-bold mb-0 text-success"><?= $publishedCount ?></div>
+            </div>
+        </div>
+        <div class="col-sm-4">
+            <div class="pw-stat-box">
+                <div class="pw-mono text-secondary">DRAFTS</div>
+                <div class="pw-serif h3 fw-bold mb-0 text-secondary"><?= $draftCount ?></div>
+            </div>
+        </div>
     </div>
 
     <?php if (session()->getFlashdata('success')): ?>
@@ -24,45 +52,68 @@
         </div>
     <?php endif; ?>
 
-    <div class="card border-0 shadow-sm overflow-hidden">
+    <div class="pw-article-shell overflow-hidden">
         <div class="table-responsive">
             <table class="table table-hover align-middle mb-0">
-                <thead class="table-dark">
+                <thead style="background-color: var(--pw-ink); color: #fff;">
                     <tr>
-                        <th>ID</th>
-                        <th>Title</th>
-                        <th>Category</th>
+                        <th class="ps-4">Story</th>
+                        <th>Section</th>
                         <th>Status</th>
-                        <th>Created Date</th>
-                        <th class="text-end">Actions</th>
+                        <th>Created</th>
+                        <th class="text-end pe-4">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <?php if (!empty($articles)): ?>
                         <?php foreach ($articles as $row): ?>
+                            <?php
+                            $thumb    = article_image_url($row['image'] ?? null);
+                            $catSlug  = strtolower(trim((string) $row['category']));
+                            $catClass = 'cat-' . preg_replace('/[^a-z]/', '', $catSlug);
+                            ?>
                             <tr>
-                                <td><?= (int) $row['id'] ?></td>
-                                <td class="fw-semibold"><?= esc($row['title']) ?></td>
-                                <td><span class="badge bg-primary"><?= esc(ucfirst($row['category'])) ?></span></td>
+                                <td class="ps-4">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <?php if ($thumb !== ''): ?>
+                                            <img src="<?= esc($thumb) ?>" alt="" class="pw-admin-thumb">
+                                        <?php endif; ?>
+                                        <div>
+                                            <div class="fw-semibold"><?= esc($row['title']) ?></div>
+                                            <div class="pw-mono text-muted">#<?= (int) $row['id'] ?></div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="pw-cat-pill <?= esc($catClass) ?>"><?= esc(ucfirst($catSlug)) ?></span>
+                                </td>
                                 <td>
                                     <?php if ($row['status'] === 'published'): ?>
-                                        <span class="badge bg-success">Published</span>
+                                        <span class="badge rounded-pill bg-success-subtle text-success border border-success-subtle">
+                                            <i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>Published
+                                        </span>
                                     <?php else: ?>
-                                        <span class="badge bg-secondary">Draft</span>
+                                        <span class="badge rounded-pill bg-secondary-subtle text-secondary border border-secondary-subtle">
+                                            <i class="bi bi-circle-fill me-1" style="font-size:0.5rem;"></i>Draft
+                                        </span>
                                     <?php endif; ?>
                                 </td>
-                                <td class="text-muted small"><?= esc($row['created_at']) ?></td>
-                                <td class="text-end">
+                                <td class="pw-mono text-muted"><?= esc(date('M j, Y', strtotime($row['created_at']))) ?></td>
+                                <td class="text-end pe-4">
                                     <?php if ($row['status'] === 'published'): ?>
-                                        <a href="<?= site_url('article/' . (int) $row['id']) ?>" class="btn btn-sm btn-outline-primary">View</a>
+                                        <a href="<?= site_url('article/' . (int) $row['id']) ?>" class="btn btn-sm btn-outline-secondary">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
                                     <?php endif; ?>
-                                    <a href="<?= site_url('admin/articles/edit/' . (int) $row['id']) ?>" class="btn btn-sm btn-outline-dark">Edit</a>
+                                    <a href="<?= site_url('admin/articles/edit/' . (int) $row['id']) ?>" class="btn btn-sm btn-outline-dark">
+                                        <i class="bi bi-pencil me-1"></i>Edit
+                                    </a>
                                     <form action="<?= site_url('admin/articles/delete/' . (int) $row['id']) ?>" method="POST" class="d-inline">
                                         <?= csrf_field() ?>
                                         <button type="submit"
                                                 class="btn btn-sm btn-outline-danger"
                                                 onclick="return confirm('Are you sure you want to delete this article?');">
-                                            Delete
+                                            <i class="bi bi-trash"></i>
                                         </button>
                                     </form>
                                 </td>
@@ -70,8 +121,8 @@
                         <?php endforeach; ?>
                     <?php else: ?>
                         <tr>
-                            <td colspan="6" class="text-center py-4 text-secondary">
-                                No articles found. Click Add New Article to create one.
+                            <td colspan="5" class="text-center py-5 text-secondary">
+                                No dispatches yet. Click <strong>New Dispatch</strong> to publish your first story.
                             </td>
                         </tr>
                     <?php endif; ?>

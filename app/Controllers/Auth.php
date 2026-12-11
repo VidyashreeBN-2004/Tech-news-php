@@ -15,7 +15,7 @@ class Auth extends BaseController
         }
 
         return view('auth/login', [
-            'pageTitle'  => 'Sign In - TECH NEWS',
+            'pageTitle'  => 'Sign In - PULSEWIRE',
             'activePage' => 'login',
         ]);
     }
@@ -72,7 +72,7 @@ class Auth extends BaseController
         }
 
         return view('auth/register', [
-            'pageTitle'  => 'Sign Up - TECH NEWS',
+            'pageTitle'  => 'Join PulseWire - PULSEWIRE',
             'activePage' => 'register',
         ]);
     }

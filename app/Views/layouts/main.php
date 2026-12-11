@@ -1,6 +1,6 @@
 <?php
 $session     = session();
-$pageTitle   = $pageTitle ?? 'TECH NEWS';
+$pageTitle   = $pageTitle ?? 'PULSEWIRE';
 $activePage  = $activePage ?? '';
 $searchQuery = $searchQuery ?? (service('request')->getGet('q') ?? '');
 $isLoggedIn  = (bool) $session->get('logged_in');
@@ -17,60 +17,90 @@ $isReporter  = $isLoggedIn && ($session->get('role') === 'reporter');
     <link rel="stylesheet" href="<?= base_url('css/style.css') ?>">
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
-        <div class="container">
-            <a class="navbar-brand" href="<?= site_url('/') ?>">
-                TECH <span class="text-danger">NEWS</span>
+    <!-- Top Edition Strip -->
+    <div class="pw-topbar py-1">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div class="pw-mono">
+                <i class="bi bi-broadcast-pin text-warning me-1"></i>
+                <?= esc(date('l, M j, Y')) ?> &middot; TECH, WORLD &amp; CULTURE DISPATCH
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <?php if ($isLoggedIn): ?>
+                    <span class="text-light">
+                        <i class="bi bi-person-circle me-1"></i><?= esc($session->get('username')) ?>
+                    </span>
+                    <?php if ($isReporter): ?>
+                        <a href="<?= site_url('admin/articles') ?>" class="text-warning fw-semibold">
+                            <i class="bi bi-pencil-square me-1"></i>Newsroom Desk
+                        </a>
+                    <?php endif; ?>
+                    <a href="<?= site_url('logout') ?>">Sign Out</a>
+                <?php else: ?>
+                    <a href="<?= site_url('login') ?>"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</a>
+                    <a href="<?= site_url('register') ?>" class="text-warning fw-semibold">Join PulseWire</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+
+    <!-- Masthead + Search -->
+    <header class="pw-masthead py-3">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <a class="pw-brand" href="<?= site_url('/') ?>">
+                PULSE<span class="pw-brand-dot">WIRE</span>
+                <span class="pw-brand-sub">Digital Newsroom &amp; Tech Chronicle</span>
             </a>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <form class="pw-search-pill d-flex" action="<?= site_url('search') ?>" method="GET" style="min-width: 260px; max-width: 360px; width: 100%;">
+                <div class="input-group input-group-sm">
+                    <input type="search"
+                           name="q"
+                           class="form-control"
+                           placeholder="Search stories, topics..."
+                           value="<?= esc($searchQuery) ?>"
+                           aria-label="Search stories">
+                    <button class="btn px-3" type="submit" aria-label="Search">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- Category Navigation Strip -->
+    <nav class="navbar navbar-expand-lg pw-nav-strip py-0 sticky-top shadow-sm">
+        <div class="container">
+            <button class="navbar-toggler my-2 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#pwNav" aria-controls="pwNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
-            <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <div class="collapse navbar-collapse" id="pwNav">
+                <ul class="navbar-nav me-auto">
                     <li class="nav-item">
-                        <a class="nav-link <?= $activePage === 'home' ? 'active fw-semibold' : '' ?>" href="<?= site_url('/') ?>">Home</a>
+                        <a class="nav-link pw-nav-link <?= $activePage === 'home' ? 'active' : '' ?>" href="<?= site_url('/') ?>">Front Page</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $activePage === 'world' ? 'active fw-semibold' : '' ?>" href="<?= site_url('category/world') ?>">World</a>
+                        <a class="nav-link pw-nav-link <?= $activePage === 'world' ? 'active' : '' ?>" href="<?= site_url('category/world') ?>">World</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $activePage === 'tech' ? 'active fw-semibold' : '' ?>" href="<?= site_url('category/tech') ?>">Tech</a>
+                        <a class="nav-link pw-nav-link <?= $activePage === 'tech' ? 'active' : '' ?>" href="<?= site_url('category/tech') ?>">Tech</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $activePage === 'sports' ? 'active fw-semibold' : '' ?>" href="<?= site_url('category/sports') ?>">Sports</a>
+                        <a class="nav-link pw-nav-link <?= $activePage === 'sports' ? 'active' : '' ?>" href="<?= site_url('category/sports') ?>">Sports</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link <?= $activePage === 'environment' ? 'active fw-semibold' : '' ?>" href="<?= site_url('category/environment') ?>">Environment</a>
+                        <a class="nav-link pw-nav-link <?= $activePage === 'environment' ? 'active' : '' ?>" href="<?= site_url('category/environment') ?>">Environment</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link pw-nav-link <?= $activePage === 'search' ? 'active' : '' ?>" href="<?= site_url('search') ?>">Archive</a>
                     </li>
                 </ul>
 
-                <form class="d-flex me-lg-3 mb-2 mb-lg-0" action="<?= site_url('search') ?>" method="GET">
-                    <div class="input-group input-group-sm">
-                        <input type="search"
-                               name="q"
-                               class="form-control"
-                               placeholder="Search news..."
-                               value="<?= esc($searchQuery) ?>"
-                               aria-label="Search news">
-                        <button class="btn btn-danger" type="submit" aria-label="Search">
-                            <i class="bi bi-search"></i>
-                        </button>
-                    </div>
-                </form>
-
-                <div class="d-flex align-items-center gap-2">
-                    <?php if ($isLoggedIn): ?>
-                        <?php if ($isReporter): ?>
-                            <a href="<?= site_url('admin/articles') ?>" class="btn btn-sm btn-warning fw-semibold">Manage Articles</a>
-                        <?php endif; ?>
-                        <a href="<?= site_url('logout') ?>" class="btn btn-sm btn-outline-light">Logout</a>
-                    <?php else: ?>
-                        <a href="<?= site_url('login') ?>" class="btn btn-sm btn-outline-light">Login</a>
-                        <a href="<?= site_url('register') ?>" class="btn btn-sm btn-danger">Sign Up</a>
-                    <?php endif; ?>
-                </div>
+                <?php if ($isReporter): ?>
+                    <a href="<?= site_url('admin/articles/new') ?>" class="btn btn-sm pw-btn-accent my-2 my-lg-0">
+                        <i class="bi bi-plus-circle me-1"></i>Write Story
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     </nav>
@@ -79,16 +109,22 @@ $isReporter  = $isLoggedIn && ($session->get('role') === 'reporter');
         <?= $this->renderSection('content') ?>
     </main>
 
-    <footer class="bg-dark text-secondary py-4 mt-5">
-        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
-            <div>
-                <strong class="text-white">TECH NEWS</strong> &mdash; Online News Portal
-            </div>
-            <div>
-                <a href="<?= site_url('/') ?>" class="text-secondary text-decoration-none me-3">Home</a>
-                <a href="<?= site_url('category/tech') ?>" class="text-secondary text-decoration-none me-3">Tech</a>
-                <a href="<?= site_url('category/sports') ?>" class="text-secondary text-decoration-none me-3">Sports</a>
-                <a href="<?= site_url('search') ?>" class="text-secondary text-decoration-none">Search</a>
+    <footer class="pw-footer py-4 mt-5">
+        <div class="container">
+            <div class="row align-items-center gy-3">
+                <div class="col-md-6">
+                    <div class="pw-serif fs-5 fw-bold text-white">
+                        PULSE<span style="color:#f97316;">WIRE</span>
+                    </div>
+                    <div class="small">Independent Tech, World, Sports &amp; Environment Journalism.</div>
+                </div>
+                <div class="col-md-6 text-md-end small">
+                    <a href="<?= site_url('/') ?>" class="text-light text-decoration-none me-3">Front Page</a>
+                    <a href="<?= site_url('category/tech') ?>" class="text-light text-decoration-none me-3">Tech</a>
+                    <a href="<?= site_url('category/world') ?>" class="text-light text-decoration-none me-3">World</a>
+                    <a href="<?= site_url('category/environment') ?>" class="text-light text-decoration-none me-3">Environment</a>
+                    <a href="<?= site_url('search') ?>" class="text-light text-decoration-none">Archive</a>
+                </div>
             </div>
         </div>
     </footer>

@@ -14,7 +14,7 @@ class AdminArticle extends BaseController
         $authorId = (int) session()->get('user_id');
 
         return view('admin/article_list', [
-            'pageTitle'  => 'Manage Articles - TECH NEWS',
+            'pageTitle'  => 'Newsroom Desk - PULSEWIRE',
             'activePage' => 'admin',
             'articles'   => $model->getByAuthor($authorId),
         ]);
@@ -23,7 +23,7 @@ class AdminArticle extends BaseController
     public function create(): string
     {
         return view('admin/article_form', [
-            'pageTitle'  => 'Add New Article - TECH NEWS',
+            'pageTitle'  => 'Compose Dispatch - PULSEWIRE',
             'activePage' => 'admin',
             'isEdit'     => false,
             'article'    => [
@@ -49,7 +49,7 @@ class AdminArticle extends BaseController
         }
 
         return view('admin/article_form', [
-            'pageTitle'  => 'Edit Article - TECH NEWS',
+            'pageTitle'  => 'Edit Dispatch - PULSEWIRE',
             'activePage' => 'admin',
             'isEdit'     => true,
             'article'    => $article,
